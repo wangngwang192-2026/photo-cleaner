@@ -24,7 +24,7 @@ struct ScanningView: View {
             .frame(width: 140, height: 140)
 
             VStack(spacing: 4) {
-                Text("Scanning for 张重复照片")
+                Text("正在扫描重复照片")
                     .font(.system(.title3, design: .rounded).weight(.bold))
                     .foregroundStyle(.white)
                 Text("本地对比中，不上传")
