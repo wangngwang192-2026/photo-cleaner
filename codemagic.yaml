@@ -1,0 +1,33 @@
+workflows:
+  ios-unsigned:
+    name: PhotoCleaner unsigned IPA
+    instance_type: mac_mini_m2
+    max_build_duration: 30
+    environment:
+      xcode: latest
+    scripts:
+      - name: Install XcodeGen
+        script: brew install xcodegen
+      - name: Generate project
+        script: xcodegen generate
+      - name: Build unsigned
+        script: |
+          xcodebuild build \
+            -project PhotoCleaner.xcodeproj \
+            -scheme PhotoCleaner \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY=""
+      - name: Package IPA
+        script: |
+          mkdir -p Payload dist
+          cp -R build/Build/Products/Release-iphoneos/PhotoCleaner.app Payload/
+          zip -qry dist/PhotoCleaner-1.0.0-unsigned.ipa Payload
+          ls -lh dist/PhotoCleaner-1.0.0-unsigned.ipa
+          unzip -l dist/PhotoCleaner-1.0.0-unsigned.ipa | head -30
+    artifacts:
+      - dist/*.ipa
