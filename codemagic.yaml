@@ -6,15 +6,11 @@ workflows:
     environment:
       xcode: latest
     scripts:
-      - name: Install XcodeGen
-        script: brew install xcodegen
-      - name: Generate project
-        script: xcodegen generate
       - name: Build unsigned
         script: |
           xcodebuild build \
-            -project PhotoCleaner.xcodeproj \
-            -scheme PhotoCleaner \
+            -project PhotoSwipe/PhotoSwipe.xcodeproj \
+            -scheme PhotoSwipe \
             -configuration Release \
             -sdk iphoneos \
             -destination 'generic/platform=iOS' \
@@ -25,9 +21,8 @@ workflows:
       - name: Package IPA
         script: |
           mkdir -p Payload dist
-          cp -R build/Build/Products/Release-iphoneos/PhotoCleaner.app Payload/
+          cp -R build/Build/Products/Release-iphoneos/PhotoSwipe.app Payload/
           zip -qry dist/PhotoCleaner-1.0.0-unsigned.ipa Payload
           ls -lh dist/PhotoCleaner-1.0.0-unsigned.ipa
-          unzip -l dist/PhotoCleaner-1.0.0-unsigned.ipa | head -30
     artifacts:
       - dist/*.ipa

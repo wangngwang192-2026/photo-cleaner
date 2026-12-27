@@ -5,17 +5,16 @@ on:
     branches: [main]
 jobs:
   build:
-    runs-on: macos-15
+    runs-on: macos-15-intel
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - run: xcodebuild -version
-      - run: brew install xcodegen && xcodegen generate
-      - name: Build unsigned
+      - name: Build unsigned (upstream PhotoSwipe project)
         run: |
           xcodebuild build \
-            -project PhotoCleaner.xcodeproj \
-            -scheme PhotoCleaner \
+            -project PhotoSwipe/PhotoSwipe.xcodeproj \
+            -scheme PhotoSwipe \
             -configuration Release \
             -sdk iphoneos \
             -destination 'generic/platform=iOS' \
@@ -23,16 +22,18 @@ jobs:
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY=""
-      - name: Package IPA
+      - name: Package + verify IPA
         run: |
           mkdir -p Payload dist
-          cp -R build/Build/Products/Release-iphoneos/PhotoCleaner.app Payload/
+          cp -R build/Build/Products/Release-iphoneos/PhotoSwipe.app Payload/
           zip -qry dist/PhotoCleaner-1.0.0-unsigned.ipa Payload
           ls -lh dist/PhotoCleaner-1.0.0-unsigned.ipa
           unzip -l dist/PhotoCleaner-1.0.0-unsigned.ipa
-          /usr/libexec/PlistBuddy -c "Print :CFBundleIdentifier" Payload/PhotoCleaner.app/Info.plist
-          /usr/libexec/PlistBuddy -c "Print :CFBundleExecutable" Payload/PhotoCleaner.app/Info.plist
-          file Payload/PhotoCleaner.app/PhotoCleaner
+          /usr/libexec/PlistBuddy -c "Print :CFBundleIdentifier" Payload/PhotoSwipe.app/Info.plist
+          /usr/libexec/PlistBuddy -c "Print :CFBundleDisplayName" Payload/PhotoSwipe.app/Info.plist
+          /usr/libexec/PlistBuddy -c "Print :CFBundleExecutable" Payload/PhotoSwipe.app/Info.plist
+          /usr/libexec/PlistBuddy -c "Print :NSPhotoLibraryUsageDescription" Payload/PhotoSwipe.app/Info.plist
+          file Payload/PhotoSwipe.app/PhotoSwipe
       - uses: actions/upload-artifact@v4
         with:
           name: PhotoCleaner-unsigned-ipa
