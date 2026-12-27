@@ -28,8 +28,8 @@ struct StatsHeroCard: View {
                     .opacity(appear ? 1 : 0)
 
                 HStack(spacing: 8) {
-                    miniPill("trash.fill", Theme.trash, "\(stats.deletedCount) deleted")
-                    miniPill("square.on.square.dashed", Theme.album, "\(stats.duplicatesRemoved) dupes")
+                    miniPill("trash.fill", Theme.trash, "\(stats.deletedCount) 张已删")
+                    miniPill("square.on.square.dashed", Theme.album, "\(stats.duplicatesRemoved) 张重复")
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
