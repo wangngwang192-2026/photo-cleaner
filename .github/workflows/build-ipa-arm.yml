@@ -1,0 +1,39 @@
+name: Build unsigned IPA arm
+on:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: xcodebuild -version
+      - name: Build unsigned (upstream PhotoSwipe project)
+        run: |
+          xcodebuild build \
+            -project PhotoSwipe/PhotoSwipe.xcodeproj \
+            -scheme PhotoSwipe \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY=""
+      - name: Package + verify IPA
+        run: |
+          mkdir -p Payload dist
+          cp -R build/Build/Products/Release-iphoneos/PhotoSwipe.app Payload/
+          zip -qry dist/PhotoCleaner-1.0.0-unsigned.ipa Payload
+          ls -lh dist/PhotoCleaner-1.0.0-unsigned.ipa
+          unzip -l dist/PhotoCleaner-1.0.0-unsigned.ipa
+          /usr/libexec/PlistBuddy -c "Print :CFBundleIdentifier" Payload/PhotoSwipe.app/Info.plist
+          /usr/libexec/PlistBuddy -c "Print :CFBundleDisplayName" Payload/PhotoSwipe.app/Info.plist
+          /usr/libexec/PlistBuddy -c "Print :CFBundleExecutable" Payload/PhotoSwipe.app/Info.plist
+          /usr/libexec/PlistBuddy -c "Print :NSPhotoLibraryUsageDescription" Payload/PhotoSwipe.app/Info.plist
+          file Payload/PhotoSwipe.app/PhotoSwipe
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PhotoCleaner-unsigned-ipa
+          path: dist/PhotoCleaner-1.0.0-unsigned.ipa
+          retention-days: 30
