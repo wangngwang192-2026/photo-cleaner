@@ -15,7 +15,7 @@ struct StatsHeroCard: View {
             Haptics.tap(); onTap()
         } label: {
             VStack(alignment: .leading, spacing: 10) {
-                Text("STORAGE RECLAIMED")
+                Text("已腾空间")
                     .font(.system(size: 11, weight: .semibold, design: .rounded))
                     .tracking(1.6)
                     .foregroundStyle(Theme.textDim)
@@ -84,11 +84,11 @@ struct StatsView: View {
             }
             .scrollIndicators(.hidden)
             .background(Theme.bg0)
-            .navigationTitle("Your impact")
+            .navigationTitle("清理成果")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button("Done") { dismiss() }.tint(Theme.album)
+                    Button("完成") { dismiss() }.tint(Theme.album)
                 }
             }
         }
@@ -103,7 +103,7 @@ struct StatsView: View {
             Text(byteString(vm.stats.freedBytes))
                 .font(.system(size: 48, weight: .heavy, design: .rounded))
                 .foregroundStyle(.white)
-            Text("freed across \(vm.stats.sessions) cleanup\(vm.stats.sessions == 1 ? "" : "s")")
+            Text("共清理 \(vm.stats.sessions) 次")
                 .font(.system(.subheadline, design: .rounded))
                 .foregroundStyle(Theme.textDim)
         }
@@ -113,11 +113,11 @@ struct StatsView: View {
 
     private var rows: some View {
         VStack(spacing: 0) {
-            row("trash.fill", Theme.trash, "Photos deleted", vm.stats.deletedCount)
+            row("trash.fill", Theme.trash, "已删除照片", vm.stats.deletedCount)
             divider
-            row("square.on.square.dashed", Theme.album, "Duplicates removed", vm.stats.duplicatesRemoved)
+            row("square.on.square.dashed", Theme.album, "已清理重复", vm.stats.duplicatesRemoved)
             divider
-            row("checkmark.circle.fill", Theme.keep, "Cleanup sessions", vm.stats.sessions)
+            row("checkmark.circle.fill", Theme.keep, "清理次数", vm.stats.sessions)
             divider
             resetRow
         }
@@ -152,7 +152,7 @@ struct StatsView: View {
         } label: {
             HStack {
                 Image(systemName: "arrow.counterclockwise")
-                Text(confirmReset ? "Tap again to confirm reset" : "Reset analytics")
+                Text(confirmReset ? "再点一次确认重置" : "重置统计")
                 Spacer()
             }
             .font(.system(.subheadline, design: .rounded).weight(.medium))

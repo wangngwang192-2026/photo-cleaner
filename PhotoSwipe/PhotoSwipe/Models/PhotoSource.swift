@@ -12,11 +12,11 @@ enum PhotoSource: Hashable {
 
     var title: String {
         switch self {
-        case .all: return "All Photos"
-        case .screenshots: return "Screenshots"
-        case .largest: return "Largest First"
+        case .all: return "全部照片"
+        case .screenshots: return "截图"
+        case .largest: return "大文件优先"
         case .year(let y): return String(y)
-        case .duplicates: return "Find Duplicates"
+        case .duplicates: return "查找重复"
         }
     }
 

@@ -28,10 +28,10 @@ struct DuplicatesView: View {
             backButton
             Spacer()
             VStack(spacing: 1) {
-                Text("DUPLICATES")
+                Text("重复照片")
                     .font(.system(size: 11, weight: .semibold, design: .rounded))
                     .tracking(1.6).foregroundStyle(Theme.textDim)
-                Text("\(vm.duplicateGroups.count) group\(vm.duplicateGroups.count == 1 ? "" : "s")")
+                Text("\(vm.duplicateGroups.count) 组")
                     .font(.system(.headline, design: .rounded).weight(.bold))
                     .foregroundStyle(.white)
             }
@@ -72,11 +72,11 @@ struct DuplicatesView: View {
     private func groupCard(_ group: DuplicateGroup) -> some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack {
-                Text("\(group.assets.count) similar")
+                Text("\(group.assets.count) 张相似")
                     .font(.system(.subheadline, design: .rounded).weight(.semibold))
                     .foregroundStyle(.white)
                 Spacer()
-                Text("\(group.trashIDs.count) to delete")
+                Text("\(group.trashIDs.count) 张待删")
                     .font(.system(size: 13, weight: .medium, design: .rounded))
                     .foregroundStyle(group.trashIDs.isEmpty ? Theme.textDim : Theme.trash)
             }
@@ -112,7 +112,7 @@ struct DuplicatesView: View {
                 }
                 .overlay(alignment: .bottomLeading) {
                     if isKeeper {
-                        Text("BEST")
+                        Text("最佳")
                             .font(.system(size: 9, weight: .heavy, design: .rounded))
                             .foregroundStyle(.black)
                             .padding(.horizontal, 6).padding(.vertical, 3)
@@ -133,8 +133,8 @@ struct DuplicatesView: View {
             HStack(spacing: 10) {
                 if vm.isCommitting { ProgressView().tint(.white) }
                 else { Image(systemName: "trash.fill") }
-                Text(vm.duplicateTrashCount == 0 ? "Nothing selected"
-                     : "Delete \(vm.duplicateTrashCount) duplicates")
+                Text(vm.duplicateTrashCount == 0 ? "未选择"
+                     : "删除 \(vm.duplicateTrashCount) 张重复照片")
                     .font(.system(.headline, design: .rounded).weight(.bold))
             }
             .frame(maxWidth: .infinity)
@@ -159,13 +159,13 @@ struct DuplicatesView: View {
             Image(systemName: "checkmark.seal.fill")
                 .font(.system(size: 56))
                 .foregroundStyle(Theme.gradient(Theme.keep, Theme.keep2))
-            Text("No duplicates found")
+            Text("未发现重复照片")
                 .font(.system(size: 24, weight: .bold, design: .rounded))
                 .foregroundStyle(.white)
-            Text("Your library looks clean.")
+            Text("相册很干净。")
                 .font(.system(.subheadline, design: .rounded))
                 .foregroundStyle(Theme.textDim)
-            Button("Back to filters") { Haptics.tap(); vm.backToPicker() }
+            Button("返回筛选") { Haptics.tap(); vm.backToPicker() }
                 .font(.system(.headline, design: .rounded).weight(.semibold))
                 .foregroundStyle(.white)
                 .padding(.horizontal, 22).padding(.vertical, 13)

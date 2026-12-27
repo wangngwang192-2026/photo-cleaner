@@ -34,10 +34,10 @@ struct ReviewView: View {
                     .opacity(appear ? 1 : 0)
 
                 VStack(spacing: 4) {
-                    Text("ALL CAUGHT UP")
+                    Text("全部完成")
                         .font(.system(size: 12, weight: .semibold, design: .rounded))
                         .tracking(2).foregroundStyle(Theme.textDim)
-                    Text("Library swept")
+                    Text("清理完成")
                         .font(.system(size: 30, weight: .heavy, design: .rounded))
                         .foregroundStyle(.white)
                 }
@@ -65,7 +65,7 @@ struct ReviewView: View {
     private var freeBanner: some View {
         HStack(spacing: 8) {
             Image(systemName: "internaldrive.fill")
-            Text("~\(byteString(vm.estimatedFreeBytes)) to free")
+            Text("~\(byteString(vm.estimatedFreeBytes)) 可释放")
                 .font(.system(.subheadline, design: .rounded).weight(.bold))
         }
         .foregroundStyle(Theme.trash)
@@ -78,15 +78,15 @@ struct ReviewView: View {
 
     private var statsCard: some View {
         VStack(spacing: 0) {
-            statRow("heart.fill", Theme.keep, "Kept", vm.keptCount)
+            statRow("heart.fill", Theme.keep, "保留", vm.keptCount)
             divider
-            statRow("star.fill", Theme.favorite, "Favorited", vm.favoritedCount)
+            statRow("star.fill", Theme.favorite, "已收藏", vm.favoritedCount)
             divider
-            statRow("rectangle.stack.fill", Theme.album, "Filed to albums", vm.albumedCount)
+            statRow("rectangle.stack.fill", Theme.album, "已归相册", vm.albumedCount)
             divider
-            statRow("clock.arrow.circlepath", .white.opacity(0.7), "Skipped for later", vm.skippedCount)
+            statRow("clock.arrow.circlepath", .white.opacity(0.7), "跳过待定", vm.skippedCount)
             divider
-            statRow("trash.fill", Theme.trash, "To delete", vm.pendingTrash.count)
+            statRow("trash.fill", Theme.trash, "待删除", vm.pendingTrash.count)
         }
         .padding(.vertical, 6)
         .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
@@ -122,7 +122,7 @@ struct ReviewView: View {
                 HStack(spacing: 10) {
                     if vm.isCommitting { ProgressView().tint(.white) }
                     else if !vm.pendingTrash.isEmpty { Image(systemName: "trash.fill") }
-                    Text(vm.pendingTrash.isEmpty ? "Done" : "Delete \(vm.pendingTrash.count) photos")
+                    Text(vm.pendingTrash.isEmpty ? "完成" : "删除 \(vm.pendingTrash.count) 张照片")
                         .font(.system(.headline, design: .rounded).weight(.bold))
                 }
                 .frame(maxWidth: .infinity)
@@ -139,10 +139,10 @@ struct ReviewView: View {
             .disabled(vm.isCommitting)
 
             HStack(spacing: 18) {
-                Button("Undo last") { Haptics.tap(.medium); vm.undo() }
+                Button("撤销上一步") { Haptics.tap(.medium); vm.undo() }
                     .disabled(!vm.canUndo)
                     .opacity(vm.canUndo ? 1 : 0.35)
-                Button("Back to filters") { Haptics.tap(); vm.backToPicker() }
+                Button("返回筛选") { Haptics.tap(); vm.backToPicker() }
             }
             .font(.system(.subheadline, design: .rounded).weight(.medium))
             .tint(Theme.textDim)
@@ -157,15 +157,15 @@ struct ReviewView: View {
             Image(systemName: "sparkles")
                 .font(.system(size: 54))
                 .foregroundStyle(Theme.gradient(Theme.keep, Theme.album))
-            Text("Nothing left here")
+            Text("这里没有了")
                 .font(.system(size: 24, weight: .bold, design: .rounded))
                 .foregroundStyle(.white)
-            Text("You've reviewed everything in this filter.")
+            Text("这个分类已全部看完。")
                 .font(.system(.subheadline, design: .rounded))
                 .multilineTextAlignment(.center)
                 .foregroundStyle(Theme.textDim)
                 .padding(.horizontal, 40)
-            Button("Back to filters") { Haptics.tap(); vm.backToPicker() }
+            Button("返回筛选") { Haptics.tap(); vm.backToPicker() }
                 .font(.system(.headline, design: .rounded).weight(.semibold))
                 .foregroundStyle(.white)
                 .padding(.horizontal, 22).padding(.vertical, 13)

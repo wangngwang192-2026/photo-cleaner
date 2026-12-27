@@ -22,7 +22,7 @@ workflows:
         script: |
           mkdir -p Payload dist
           cp -R build/Build/Products/Release-iphoneos/PhotoSwipe.app Payload/
-          zip -qry dist/PhotoCleaner-1.0.0-unsigned.ipa Payload
-          ls -lh dist/PhotoCleaner-1.0.0-unsigned.ipa
+          zip -qry dist/PhotoCleaner-1.0.1-unsigned.ipa Payload
+          ls -lh dist/PhotoCleaner-1.0.1-unsigned.ipa
     artifacts:
       - dist/*.ipa

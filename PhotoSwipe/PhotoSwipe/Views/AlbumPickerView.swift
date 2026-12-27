@@ -12,29 +12,29 @@ struct AlbumPickerView: View {
     var body: some View {
         NavigationStack {
             List {
-                Section("New album") {
+                Section("新建相册") {
                     HStack {
-                        TextField("Album name", text: $newAlbumName)
-                        Button("Create") { createAndPick() }
+                        TextField("相册名称", text: $newAlbumName)
+                        Button("创建") { createAndPick() }
                             .disabled(newAlbumName.trimmingCharacters(in: .whitespaces).isEmpty || creating)
                     }
                 }
-                Section("Your albums") {
+                Section("你的相册") {
                     if vm.albums.isEmpty {
-                        Text("No albums yet").foregroundStyle(Theme.textDim)
+                        Text("暂无相册").foregroundStyle(Theme.textDim)
                     }
                     ForEach(vm.albums, id: \.localIdentifier) { album in
                         Button {
                             onPick(.album(localIdentifier: album.localIdentifier,
-                                          title: album.localizedTitle ?? "Album"))
+                                          title: album.localizedTitle ?? "相册"))
                         } label: {
-                            Label(album.localizedTitle ?? "Album", systemImage: "rectangle.stack")
+                            Label(album.localizedTitle ?? "相册", systemImage: "rectangle.stack")
                         }
                     }
                 }
             }
             .scrollContentBackground(.hidden)
-            .navigationTitle("Add to album")
+            .navigationTitle("加入相册")
             .navigationBarTitleDisplayMode(.inline)
         }
         .tint(Theme.album)

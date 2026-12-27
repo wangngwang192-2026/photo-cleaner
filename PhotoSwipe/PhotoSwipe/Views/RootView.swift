@@ -21,7 +21,7 @@ struct RootView: View {
         case .empty: return "empty"
         case .picker: return "picker"
         case .scanning: return "scanning"
-        case .duplicates: return "duplicates"
+        case .duplicates: return "张重复照片"
         case .swiping: return "swiping"
         case .review: return "review"
         }
@@ -34,9 +34,9 @@ struct RootView: View {
         case .permissionDenied:
             MessageView(
                 icon: "lock.fill",
-                title: "Photo access needed",
-                message: "PhotoSwipe needs your library to help you clean it up. Enable it in Settings › Privacy › Photos.",
-                button: "Open Settings",
+                title: "需要相册权限",
+                message: "相册清理需要访问你的相册才能整理。请在设置 › 隐私 › 照片中开启。",
+                button: "打开设置",
                 tint: Theme.album
             ) {
                 if let url = URL(string: UIApplication.openSettingsURLString) {
@@ -69,7 +69,7 @@ private struct LoadingView: View {
                 .font(.system(size: 44))
                 .foregroundStyle(Theme.gradient(Theme.album, Theme.keep))
                 .scaleEffect(spin ? 1.05 : 0.95)
-            Text("Loading your photos…")
+            Text("正在加载照片…")
                 .font(.system(.body, design: .rounded).weight(.medium))
                 .foregroundStyle(Theme.textDim)
         }
@@ -89,10 +89,10 @@ private struct EmptyLibraryView: View {
                 .font(.system(size: 56))
                 .foregroundStyle(Theme.gradient(Theme.favorite, Theme.favorite2))
                 .offset(y: float ? -8 : 8)
-            Text("Nothing to sweep")
+            Text("无可清理")
                 .font(.system(size: 26, weight: .bold, design: .rounded))
                 .foregroundStyle(.white)
-            Text("Your library looks empty. Snap or import some photos and come back to tidy up.")
+            Text("相册是空的，拍点或导入照片再来整理。")
                 .font(.system(.subheadline, design: .rounded))
                 .multilineTextAlignment(.center)
                 .foregroundStyle(Theme.textDim)

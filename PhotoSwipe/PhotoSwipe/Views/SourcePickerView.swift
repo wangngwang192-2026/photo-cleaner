@@ -19,14 +19,14 @@ struct SourcePickerView: View {
                 }
 
                 LazyVGrid(columns: cols, spacing: 14) {
-                    tile(.all, subtitle: "\(vm.facets.total) photos")
-                    tile(.duplicates, subtitle: "Scan & merge")
-                    tile(.screenshots, subtitle: "\(vm.facets.screenshots) shots")
-                    tile(.largest, subtitle: "Free space fast")
+                    tile(.all, subtitle: "\(vm.facets.total) 张照片")
+                    tile(.duplicates, subtitle: "扫描合并")
+                    tile(.screenshots, subtitle: "\(vm.facets.screenshots) 张截图")
+                    tile(.largest, subtitle: "快速腾空间")
                 }
 
                 if !vm.facets.years.isEmpty {
-                    Text("BY YEAR")
+                    Text("按年份")
                         .font(.system(size: 11, weight: .semibold, design: .rounded))
                         .tracking(1.6)
                         .foregroundStyle(Theme.textDim)
@@ -49,11 +49,11 @@ struct SourcePickerView: View {
 
     private var title: some View {
         VStack(alignment: .leading, spacing: 2) {
-            Text("PHOTOSWIPE")
+            Text("相册清理")
                 .font(.system(size: 11, weight: .semibold, design: .rounded))
                 .tracking(2.4)
                 .foregroundStyle(Theme.textDim)
-            Text("Tidy up")
+            Text("整理相册")
                 .font(.system(size: 34, weight: .heavy, design: .rounded))
                 .foregroundStyle(.white)
         }
@@ -128,10 +128,10 @@ struct SourcePickerView: View {
                     .frame(width: 42, height: 42)
                     .background(Theme.gradient(Theme.trash, Theme.trash2), in: Circle())
                 VStack(alignment: .leading, spacing: 1) {
-                    Text("\(vm.pendingTrashCount) photos ready to delete")
+                    Text("\(vm.pendingTrashCount) 张照片待删除")
                         .font(.system(.subheadline, design: .rounded).weight(.bold))
                         .foregroundStyle(.white)
-                    Text("From your last session — tap to delete")
+                    Text("上次待删 — 点此删除")
                         .font(.system(size: 12, weight: .medium, design: .rounded))
                         .foregroundStyle(Theme.textDim)
                 }
@@ -152,7 +152,7 @@ struct SourcePickerView: View {
         Button {
             Haptics.tap(.medium); vm.resetProgress()
         } label: {
-            Label("Reset review progress", systemImage: "arrow.counterclockwise")
+            Label("重置整理进度", systemImage: "arrow.counterclockwise")
                 .font(.system(.subheadline, design: .rounded).weight(.medium))
                 .foregroundStyle(Theme.textDim)
                 .frame(maxWidth: .infinity)
